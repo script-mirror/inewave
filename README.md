@@ -16,19 +16,13 @@ O inewave oferece:
 
 ## Instalação
 
-O inewave é compatível com versões de Python >= 3.10.
 
-É possível instalar a versão distribuída oficialmente com pip:
+Instalação SSH
 
-```
-python -m pip install inewave
+```bash
+pip install --upgrade --force-reinstall git+ssh://git@github.com/raizen-energy/trading-middle-newave.git
 ```
 
-É possível realizar a instalação da versão de desenvolvimento fazendo o uso do Git.
-
-```
-pip install git+https://github.com/rjmalves/inewave
-```
 
 ## Documentação
 
