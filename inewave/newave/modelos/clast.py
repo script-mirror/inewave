@@ -38,7 +38,7 @@ class BlocoUTEClasT(Section):
             FloatField(8, 29 + 8 * i, 2) for i in range(5)
         ]
         campo_comentarios: List[Field] = [
-            LiteralField(80, 70)
+            LiteralField(80, 71)
         ]
         self.__linha = Line(campos_ute + campos_custos + campo_comentarios)
         self.__cabecalhos: List[str] = []
@@ -155,7 +155,7 @@ class BlocoModificacaoUTEClasT(Section):
             DatetimeField(7, 17, format="%m %Y"),
             DatetimeField(7, 26, format="%m %Y"),
             LiteralField(12, 35),
-            LiteralField(80, 48),
+            LiteralField(80, 50),
         ]
         self.__linha = Line(campos_modificacao)
         self.__cabecalhos: List[str] = []
