@@ -37,7 +37,10 @@ class BlocoUTEClasT(Section):
         campos_custos: List[Field] = [
             FloatField(8, 29 + 8 * i, 2) for i in range(5)
         ]
-        self.__linha = Line(campos_ute + campos_custos)
+        campo_comentarios: List[Field] = [
+            LiteralField(80, 70)
+        ]
+        self.__linha = Line(campos_ute + campos_custos + campo_comentarios)
         self.__cabecalhos: List[str] = []
 
     def __eq__(self, o: object) -> bool:
@@ -73,6 +76,9 @@ class BlocoUTEClasT(Section):
                         len(codigo_ute),
                     ),
                     "valor": tabela.flatten(),
+                    "comentarios": repete_vetor(
+                        comentarios, self.__numero_anos_planejamento
+                    ),
                 }
             )
             return df
@@ -87,6 +93,7 @@ class BlocoUTEClasT(Section):
         codigo_ute: List[int] = []
         nome_ute: List[str] = []
         tipo_combustivel: List[str] = []
+        comentarios: List[str] = []
         tabela = np.zeros((MAX_UTES, self.__numero_anos_planejamento))
         i = 0
         while True:
@@ -99,10 +106,11 @@ class BlocoUTEClasT(Section):
                 self.data = converte_tabela_em_df()
                 break
             dados = self.__linha.read(linha)
-            tabela[i, :] = dados[3:]
+            tabela[i, :] = dados[3:-1]
             codigo_ute.append(dados[0])
             nome_ute.append(dados[1])
             tipo_combustivel.append(dados[2])
+            comentarios.append(dados[-1])
             i += 1
 
     # Override
@@ -127,6 +135,7 @@ class BlocoUTEClasT(Section):
                         df_ute["tipo_combustivel"].iloc[0],
                     ]
                     + df_ute.sort_values("indice_ano_estudo")["valor"].tolist()
+                    + [df_ute["comentarios"].iloc[0]]
                 )
             )
         file.write(BlocoUTEClasT.FIM_BLOCO + "\n")
@@ -146,6 +155,7 @@ class BlocoModificacaoUTEClasT(Section):
             DatetimeField(7, 17, format="%m %Y"),
             DatetimeField(7, 26, format="%m %Y"),
             LiteralField(12, 35),
+            LiteralField(80, 48),
         ]
         self.__linha = Line(campos_modificacao)
         self.__cabecalhos: List[str] = []
@@ -172,6 +182,7 @@ class BlocoModificacaoUTEClasT(Section):
                     "data_inicio": datas_inicio,
                     "data_fim": datas_fim,
                     "custo": custo,
+                    "comentarios": comentarios,
                 }
             )
             return df
@@ -186,6 +197,7 @@ class BlocoModificacaoUTEClasT(Section):
         datas_inicio: List[datetime] = []
         datas_fim: List[datetime] = []
         nomes: List[str] = []
+        comentarios: List[str] = []
         while True:
             linha = file.readline()
             # Confere se acabou
@@ -199,6 +211,7 @@ class BlocoModificacaoUTEClasT(Section):
             datas_inicio.append(dados[2])
             datas_fim.append(dados[3])
             nomes.append(dados[4])
+            comentarios.append(dados[5])
 
     # Override
     def write(self, file: IO, *args, **kwargs):
@@ -218,6 +231,7 @@ class BlocoModificacaoUTEClasT(Section):
                             "data_inicio",
                             "data_fim",
                             "nome_usina",
+                            "comentarios",
                         ]
                     ].tolist()
                 )
