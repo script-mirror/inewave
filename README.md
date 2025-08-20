@@ -20,7 +20,7 @@ O inewave oferece:
 Instalação SSH
 
 ```bash
-pip install --upgrade --force-reinstall git+ssh://git@github.com/raizen-energy/trading-middle-newave.git
+pip install --upgrade --force-reinstall git+ssh://git@github.com/wx-middle/inewave.git 
 ```
 
 
