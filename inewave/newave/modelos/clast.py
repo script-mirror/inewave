@@ -155,7 +155,9 @@ class BlocoModificacaoUTEClasT(Section):
             DatetimeField(7, 17, format="%m %Y"),
             DatetimeField(7, 26, format="%m %Y"),
             LiteralField(12, 35),
-            LiteralField(80, 50),
+            LiteralField(20, 50),
+            LiteralField(20, 74),
+            LiteralField(30, 95),
         ]
         self.__linha = Line(campos_modificacao)
         self.__cabecalhos: List[str] = []
@@ -182,7 +184,9 @@ class BlocoModificacaoUTEClasT(Section):
                     "data_inicio": datas_inicio,
                     "data_fim": datas_fim,
                     "custo": custo,
-                    "comentarios": comentarios,
+                    "comentario_dif": comentario_dif,                    
+                    "comentario_dt": comentario_dt,
+                    "comentario_fonte": comentario_fonte,
                 }
             )
             return df
@@ -197,7 +201,9 @@ class BlocoModificacaoUTEClasT(Section):
         datas_inicio: List[datetime] = []
         datas_fim: List[datetime] = []
         nomes: List[str] = []
-        comentarios: List[str] = []
+        comentario_dif: List[str] = []
+        comentario_fonte: List[str] = []
+        comentario_dt: List[str] = []
         while True:
             linha = file.readline()
             # Confere se acabou
@@ -211,7 +217,9 @@ class BlocoModificacaoUTEClasT(Section):
             datas_inicio.append(dados[2])
             datas_fim.append(dados[3])
             nomes.append(dados[4])
-            comentarios.append(dados[5])
+            comentario_dif.append(dados[5].rjust(20, " "))            
+            comentario_dt.append(dados[6])
+            comentario_fonte.append(dados[7])
 
     # Override
     def write(self, file: IO, *args, **kwargs):
@@ -231,7 +239,9 @@ class BlocoModificacaoUTEClasT(Section):
                             "data_inicio",
                             "data_fim",
                             "nome_usina",
-                            "comentarios",
+                            "comentario_dif",                            
+                            "comentario_dt",
+                            "comentario_fonte",
                         ]
                     ].tolist()
                 )
