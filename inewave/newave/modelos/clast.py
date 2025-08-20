@@ -155,9 +155,9 @@ class BlocoModificacaoUTEClasT(Section):
             DatetimeField(7, 17, format="%m %Y"),
             DatetimeField(7, 26, format="%m %Y"),
             LiteralField(12, 35),
-            LiteralField(20, 50),
-            LiteralField(20, 74),
-            LiteralField(30, 95),
+            LiteralField(13, 50),
+            LiteralField(20, 67),
+            LiteralField(30, 88),
         ]
         self.__linha = Line(campos_modificacao)
         self.__cabecalhos: List[str] = []
