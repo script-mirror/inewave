@@ -217,7 +217,7 @@ class BlocoModificacaoUTEClasT(Section):
             datas_inicio.append(dados[2])
             datas_fim.append(dados[3])
             nomes.append(dados[4])
-            comentario_dif.append(dados[5].rjust(20, " "))            
+            comentario_dif.append(dados[5])            
             comentario_dt.append(dados[6])
             comentario_fonte.append(dados[7])
 
