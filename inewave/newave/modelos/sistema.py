@@ -139,7 +139,7 @@ class BlocoCustosDeficit(Section):
         tabela_custo = np.zeros((MAX_SUBMERCADOS, MAX_PATAMARES_DEFICIT))
         tabela_corte = np.zeros((MAX_SUBMERCADOS, MAX_PATAMARES_DEFICIT))
         while True:
-            linha = file.readline().rstrip()
+            linha = file.readline()
             # Confere se terminaram
             if len(linha) < 3 or BlocoCustosDeficit.FIM_BLOCO in linha[:4]:
                 # Converte para df e salva na variável
